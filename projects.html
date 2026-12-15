@@ -183,20 +183,21 @@
             border: 1px solid #ddd;
         }
 
-        /* Gallery Grid (Spain) */
+        /* Gallery Grid */
         .gallery-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-            gap: 10px;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 15px;
             margin: 20px 0;
         }
 
         .gallery-grid img {
             width: 100%;
-            height: 150px;
+            height: 180px;
             object-fit: cover;
-            border-radius: 4px;
+            border-radius: 6px;
             transition: transform 0.3s;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
         }
         .gallery-grid img:hover { transform: scale(1.05); cursor: pointer; }
 
@@ -215,12 +216,16 @@
             flex: 1;
             margin-bottom: 20px;
         }
-        .diary-entry h3 { border-bottom: 2px solid var(--accent-color); padding-bottom: 10px; display: inline-block; }
+        .diary-entry h3 { border-bottom: 2px solid var(--accent-color); padding-bottom: 10px; display: inline-block; margin-top: 15px; }
 
         .text-content {
             line-height: 1.8;
             text-align: justify;
             margin-bottom: 20px;
+        }
+
+        .text-content p {
+            margin-bottom: 15px;
         }
 
         /* --- 6. FOOTER --- */
@@ -265,9 +270,6 @@
         <a href="application.html">Application</a>
     </nav>
     
-    <!-- School Logo / Hero -->
-    
-    
     <!-- Main -->
     <main>
         <!-- Year 2024-2025 -->
@@ -281,6 +283,12 @@
             <h2>School year 2025-2026</h2>
         </div>
         <div id="countries1" class="content-container"></div>
+
+        <!-- Year 2026-2027 -->
+        <div class="project-button" onclick="schoolYeartwo()">
+            <h2>School year 2026-2027</h2>
+        </div>
+        <div id="countries2" class="content-container"></div>
     </main>
 
     <!-- Footer -->
@@ -296,6 +304,78 @@
             const btn = document.querySelector(".menu-btn");
             menu.classList.toggle("active");
             btn.textContent = menu.classList.contains("active") ? "Close" : "Menu";
+        }
+
+        // --- Logic for Year 2026-2027 ---
+        function schoolYeartwo(){
+            let c = document.getElementById("countries2").innerHTML;
+            if(c == ""){
+                document.getElementById("countries2").innerHTML = `
+                <div class="project-button" onclick="Finland2627()">
+                    <h2>Finland</h2>
+                </div>
+                <div id="projectcontent2627_finland" class="content-container"></div>`;
+                
+                // Clear sub-container on init
+                document.getElementById("projectcontent2627_finland").innerHTML = "";
+            } else {
+                document.getElementById("countries2").innerHTML = "";
+            }
+        }
+
+        function Finland2627(){
+            let a = document.getElementById("projectcontent2627_finland").innerHTML;
+            if(a == ""){
+                document.getElementById("projectcontent2627_finland").innerHTML = `
+                <div class="diary-entry">
+                    <h1>Erasmus+ Week in Potsdam "Weave the world, build the future"</h1>
+                    
+                    <h2>Photo Gallery</h2>
+                    <div class="gallery-grid">
+                        <img src="124f1ed6-5d29-42c5-840a-0404e18ba916.jpg" alt="Green Classroom Workshop" onerror="this.src='https://placehold.co/200x200?text=Green+Classroom+1'">
+                        <img src="ecfb6798-8d9d-4955-b439-18aff5142485.jpeg" alt="Customising Erasmus Tote Bags" onerror="this.src='https://placehold.co/200x200?text=Tote+Bags+Painting'">
+                        <img src="f57961f3-b8bd-4744-8ea1-756866a81ccd.jpg" alt="Preparing Herbs Outdoors" onerror="this.src='https://placehold.co/200x200?text=Green+Classroom+2'">
+                    </div>
+
+                    <div class="text-content">
+                        <p>
+                            Last week, we welcomed 17 students from Finland and Norway, together with their teachers, to our school in Potsdam. During our Erasmus+ week, we spent a lot of time together, got to know each other and worked on different activities connected to sustainability and climate action. Throughout the week, we also filmed our experiences to create a vlog about our Erasmus project.
+                        </p>
+
+                        <h3>A weekend in Berlin and Potsdam</h3>
+                        <p>
+                            Before the official programme started, we spent the weekend exploring the area together. On Saturday, we went to Berlin, where we did some sightseeing and had some time for shopping. On Sunday, we visited Filmpark Babelsberg and afterwards went to try Döner together. Later that day, the Finnish students arrived in Potsdam, and our Erasmus group was finally complete.
+                        </p>
+
+                        <h3>Monday – Getting to know each other</h3>
+                        <p>
+                            On Monday, we started the day with some games to get to know each other better. Afterwards, we were divided into international groups, with students from the different countries in each group. We then took part in a GooseChase around Brandenburger Straße in the centre of Potsdam. Each group had to complete different missions and collect as many points as possible. It was a fun way to discover Potsdam while also getting to know the other students. After school, some students went home for dinner while others stayed in the city centre. In the evening, most of us met again and walked around town together, talked and got to know each other even better.
+                        </p>
+
+                        <h3>Tuesday – Nature and paddling</h3>
+                        <p>
+                            On Tuesday morning, we visited the “Green Classroom”, where we learned more about nature and the environment. In the afternoon, we had a picnic together and went paddling. Spending the day outdoors gave us another opportunity to think about nature and sustainability while also enjoying time together as a group.
+                        </p>
+
+                        <h3>Wednesday – Fast Fashion</h3>
+                        <p>
+                            Wednesday was all about fast fashion and its effects on people and the environment. We watched several clips about the topic and then worked at different stations. In our groups, we collected information, discussed what we had learned and created posters about the fashion industry. We learned more about where our clothes come from, how they are produced and why our choices as consumers can make a difference.
+                        </p>
+
+                        <h3>Thursday – Vlogs, creativity and bowling</h3>
+                        <p>
+                            On Thursday, we finished editing the vlogs that we had been working on throughout the week. We selected our best clips, put them together and looked back at all the things we had experienced during the Erasmus project. Afterwards, we presented our finished vlogs to the rest of the group. We then got creative and customised our own bags by painting them. Once everyone had finished their bag, we had pizza for lunch together. In the evening, we met once again to go bowling. Afterwards, we played billiards together. It was a great way to spend one of our last evenings as a group.
+                        </p>
+
+                        <h3>Looking back on our Erasmus week</h3>
+                        <p>
+                            During the week, we did much more than visit new places. We worked with students from different countries, communicated in English and learned about sustainability and climate action from different perspectives. At the same time, there were plenty of opportunities to talk, laugh and simply spend time together. The Erasmus project gave us the chance to make new connections, experience Potsdam in a different way and create many memories together. Most importantly, the week showed us that international projects are not only about learning in the classroom. They are also about meeting people, exchanging ideas and learning from each other.
+                        </p>
+                    </div>
+                </div>`;
+            } else {
+                document.getElementById("projectcontent2627_finland").innerHTML = "";
+            }
         }
 
         // --- Logic for Year 2025-2026 ---
@@ -399,9 +479,7 @@
                     <h1>Mit Erasmus+ in Norwegen</h1>
                     <h2>Photo Gallery</h2>
                     <div class="gallery-grid">
-                        
                         <img src="6550CECD-CD8F-4E88-A04B-50E60C40BAF5_1_105_c.jpeg" alt="Norway Trip Image 2" onerror="this.src='https://placehold.co/150x150?text=Norway+2'">
-                        
                     </div>
                     <div class="text-content">
                         <h3>Europäischer Gedanke</h3>
@@ -608,7 +686,7 @@
                         <p class="text-content">
                             It's Day 1 of our exchange in Potsdam. After an eventful day at school full of new people we separated into smaller groups and went to explore the city
                             During our walk in the park we saw huge beautiful trees that were nothing like in Kalajoki. The surroundings reminded us of all the fantasy books we've read: ancient ruins, enormous trees, a big palace with an impressive fountain. The most fun we had was when racing down a hill laughing smiling and almost falling. The atmosphere was light, bright and free.
-                            Continuing our walk into the center we saw beautiful buildings, that reminded us about France and Italy.  There were plenty of little shops that we visited and purchased some souvenirs. The town is wonderful even though it is so much different from Kalajoki and what we are used to.
+                            Continuing our walk into the center we saw beautiful buildings, that reminded us about France and Italy. There were plenty of little shops that we visited and purchased some souvenirs. The town is wonderful even though it is so much different from Kalajoki and what we are used to.
                             After a beautiful excursion in the city, we went to have some refreshing ice cream in the city centre. It is always nice to walk in a city that big and charming. Our journey continued into a cosy welcoming place: to my host's house, where our friends and us had dinner. Even though it was only the second day, we already felt comfortable and open next to our new friends. We spent the rest of the evening singing, dancing, smiling and laughing together, leaving through something that now has become one of my favourite memories from the trip. "Umbrella" by Rihanna is still playing in my head and all these happy and warm pictures of our evening pop up at the same time.
                             Wednesday, 25th
                             In the afternoon will happen something special! We'll screenprint something on the t-shirts! We've no idea how we'll do it, because most of us have never done that before. It's brilliant idea that we'll create a design ourselves and we'll get t-shirts as a souvenir from Germany! We get to know each other much better with common activities.
